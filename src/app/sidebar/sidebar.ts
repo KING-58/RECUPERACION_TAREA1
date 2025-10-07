@@ -1,0 +1,17 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+selector: 'app-sidebar',
+standalone: true,
+imports: [CommonModule],
+templateUrl: './sidebar.html',
+styleUrls: ['./sidebar.css']
+})
+export class SidebarComponent {
+myShopOpen = false;
+
+toggleMyShop() {
+this.myShopOpen = !this.myShopOpen;
+}
+}

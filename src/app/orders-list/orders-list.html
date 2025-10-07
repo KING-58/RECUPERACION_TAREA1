@@ -1,0 +1,115 @@
+
+<div class="orders-container">
+  
+  <div class="orders-header">
+    <div class="header-text">
+      <h1>Orders List</h1>
+      <p>Here you can find all of your Orders</p>
+    </div>
+    <div class="actions-top">
+      <button class="add-btn">+ Add Order</button>
+      <button class="more-btn">More Actions</button>
+    </div>
+  </div>
+
+  
+  <div class="orders-stats">
+    <div class="stat-card">
+      <h3>Total Orders</h3>
+      <p class="stat-value">2,40,120</p>
+      <span class="stat-sub">Total Orders last 365 days</span>
+    </div>
+    <div class="stat-card">
+      <h3>New Orders</h3>
+      <p class="stat-value">1,70,190</p>
+      <span class="stat-sub">New Orders last 365 days</span>
+    </div>
+    <div class="stat-card">
+      <h3>Completed Orders</h3>
+      <p class="stat-value">1,40,530</p>
+      <span class="stat-sub">Completed Orders last 365 days</span>
+    </div>
+    <div class="stat-card">
+      <h3>Cancelled Orders</h3>
+      <p class="stat-value">99,349</p>
+      <span class="stat-sub">Cancelled Orders last 365 days</span>
+    </div>
+  </div>
+
+  
+  <div class="orders-toolbar">
+    <input type="text" placeholder="Search by name, Order ID..." />
+    <select>
+      <option>All Status</option>
+      <option>Accepted</option>
+      <option>Pending</option>
+      <option>Completed</option>
+      <option>Rejected</option>
+    </select>
+    <input type="text" placeholder="01 Jan,2024 to 31 Dec,2024" />
+    <button class="filter-btn">More Filter</button>
+  </div>
+
+  
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Customer Name</th>
+        <th>Order Id</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>
+          <div class="product-info">
+            <img [src]="order.image" alt="product" />
+            <div>
+              <p class="product-name">{{ order.product }}</p>
+              <span class="product-type">{{ order.type }}</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="customer-info">
+            <img [src]="order.avatar" alt="customer" />
+            <div>
+              <p class="customer-name">{{ order.customer }}</p>
+              <span class="customer-role">{{ order.role }}</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          <p class="order-id">{{ order.id }}</p>
+          <span class="order-date">{{ order.date }}</span>
+        </td>
+        <td>
+          <p class="order-amount">{{ order.amount }}</p>
+          <span class="payment-method">{{ order.payment }}</span>
+        </td>
+        <td>
+          <span class="status" [class]="order.status.toLowerCase()">
+            {{ order.status }}
+          </span>
+        </td>
+        <td><button class="details-btn">Details</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <button class="prev-btn">Previous</button>
+    <div class="pages">
+      <span class="active">1</span>
+      <span>2</span>
+      <span>...</span>
+      <span>14</span>
+    </div>
+    <button class="next-btn">Next</button>
+  </div>
+</div>
+```
